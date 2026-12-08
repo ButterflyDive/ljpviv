@@ -1,0 +1,36 @@
+# frozen_string_literal: true
+
+module Spree
+  module Admin
+    class MailMethodsController < Spree::Admin::BaseController
+      after_action :initialize_mail_settings
+
+      def update
+        params.each do |name, value|
+          next unless Spree::Config.has_preference? name
+
+          Spree::Config[name] = value
+        end
+
+        flash[:success] = I18n.t("spree.successfully_updated",
+                                 resource: I18n.t("spree.mail_method_settings"))
+        render :edit
+      end
+
+      def testmail
+        TestMailer.test_email(spree_current_user).deliver_now
+        flash[:success] = I18n.t("spree.admin.mail_methods.testmail.delivery_success")
+      rescue StandardError
+        flash[:error] = I18n.t("spree.admin.mail_methods.testmail.error")
+      ensure
+        redirect_to edit_admin_mail_methods_url
+      end
+
+      private
+
+      def initialize_mail_settings
+        Spree::Core::MailSettings.init
+      end
+    end
+  end
+end

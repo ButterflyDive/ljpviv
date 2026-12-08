@@ -1,0 +1,64 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+@import "foundation-sites/scss/foundation/components/global";
+
+// Brand guide colours:
+// International: #81c26e
+// Australia: #f35746
+// Africa: #f35e32
+// South Africa: #f9a72b
+// Norway: #4b83cc
+// Scandanavia: #0c8bbc
+// UK: #e6373f
+
+$brand-colour: #f27052;
+
+// Topbar
+$topbar-height: rem-calc(64);
+$topbar-link-padding: $topbar-height * 0.25;
+$topbar-arrows: false;
+
+$topbar-bg: $white;
+$topbar-bg-color: $topbar-bg;
+
+$topbar-link-color: $black;
+$topbar-link-color-hover: $brand-colour;
+$topbar-link-color-active: $black;
+$topbar-link-color-active-hover: $white;
+$topbar-link-bg-hover: $white;
+
+$topbar-dropdown-link-color: $black;
+$topbar-dropdown-bg: $white;
+$topbar-dropdown-link-bg: $white;
+$topbar-dropdown-link-bg-hover: $white;
+
+$mobile-nav-height: 2.8em;
+
+$sidebar-small-width: 75%;
+$sidebar-medium-width: 65%;
+$sidebar-large-width: 45%;
+$sidebar-footer-height: 5em;
+
+// The logo of the global footer is pulled up out of the footer and pokes into
+// the page above it. Pages need to keep that much room below their content.
+$footer-logo-size: 200px;
+$footer-logo-offset: 140px; // how far the logo is pulled up out of the footer
+$footer-padding-top: 60px;
+$footer-logo-overhang: $footer-logo-offset - $footer-padding-top;
+$footer-clearance: $footer-logo-overhang + 20px;
+
+$radius-small: 0.25em;
+$radius-medium: 0.5em;
+
+$shop-sidebar-overlay: rgba(0, 0, 0, 0.5);
+$transition-sidebar: 250ms ease-in-out 0s;
+
+$padding-small: 0.5rem;
+
+$text-xs: 0.75rem;
+
+// Button
+$shop-button-height: 2.5rem;
+$shop-button-width: 7rem;
+// 2 button quantity + 1 button quantity number should equal to button with 
+$shop-button-quantity-width: 2.25rem;
+$shop-button-quantity-number-width: 2.5rem;

@@ -1,0 +1,23 @@
+/* 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh */
+// Variables to be used with @use import rules
+
+$padding-tbl-cell: 12px;
+$radius: 8px;
+$radius-image: $radius;
+$radius-button: $radius;
+
+$product-spinner-width: 100px;
+
+// A label that looks like a tag (eg property filters)
+$label-tag-padding: 10px 18px;
+$label-tag-border-radius: 24px;
+
+$product-grid-margin-bottom: 1rem;
+$product-grid-price-font-weight: 600;
+
+// z-index
+// foundation-rails components/_reveal.scss uses 1005 for modal
+$variant-modal-bg-z-index: 1005;
+$variant-modal-z-index: 1006;
+// We want the out of stock modal to be above the variant modal
+$out-of-stock-modal-z-index: 1010;

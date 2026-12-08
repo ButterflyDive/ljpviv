@@ -1,0 +1,52 @@
+- # Cache based on shop display preference, and if feature enabled, order cycle
+- product_grid_view = current_distributor&.shopfront_grid_view? || false
+- order_cycle = product_grid_view ? current_order_cycle&.id : true
+- product_grid_view_navigation = feature?(:product_grid_view_navigation, @current_user)
+- cache_key = [product_grid_view, order_cycle, product_grid_view_navigation]
+- cache_key += [:product_pages, current_distributor.permalink] if product_pages?(current_distributor)
+= cache_with_locale cache_key do
+  - if use_turbo_cart?
+    #out-of-stock-modal
+
+  %form{action: main_app.cart_path}
+    - if product_grid_view_navigation
+      = render partial: "shop/products/products"
+
+    - else
+      %products{"ng-init" => "refreshStaleData()", "ng-show" => "order_cycle.order_cycle_id != null", "ng-cloak" => true }
+
+        = render partial: "shop/products/searchbar"
+
+        .row
+          .small-12.columns.product-listing
+            .row.full
+              .medium-12.large-9.columns.full
+                = render partial: "shop/products/search_feedback"
+                = render partial: "shop/products/products"
+
+              .hide-for-medium-down.large-1.columns
+                -# Space between products and filters
+                &nbsp;
+
+              .sticky-shop-filters-container.thin-scroll-bar.hide-for-medium-down.large-2.columns
+                %h5.filter-header
+                  = t(:products_filter_by)
+                  %span{ "ng-show": 'filtersCount()' }
+                    = "({{ filtersCount() }} #{t(:products_filter_selected)})"
+                = render partial: "shop/products/filters"
+
+              .expanding-sidebar.shop-filters-sidebar.hide-for-large-up{ "ng-show": 'showFilterSidebar', "ng-class": "{'shown': showFilterSidebar}" }
+                .background{ "ng-click": 'toggleFilterSidebar()' }
+                .sidebar
+                  %h5
+                    = t(:products_filter_by)
+                    %span{ "ng-show": 'filtersCount()' }
+                      = "({{ filtersCount() }} #{t(:products_filter_selected)})"
+
+                  = render partial: "shop/products/filters"
+
+                  .sidebar-footer
+                    %button.large.dark.left{ type: 'button', "ng-click": 'clearFilters()' }
+                      = t(:products_filter_clear)
+                    %button.large.bright.right{ type: 'button', "ng-click": 'toggleFilterSidebar()' }
+                      = t(:products_filter_done)

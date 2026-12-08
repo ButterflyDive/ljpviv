@@ -1,0 +1,30 @@
+span.unavailable,
+span.available {
+  font-weight: bold;
+
+  i {
+    font-size: 150%;
+  }
+}
+
+span.available {
+  color: $spree-green;
+}
+
+span.unavailable {
+  color: $color-warning;
+}
+
+fieldset.settings-panel {
+  border-top: none;
+  display: none; // Hide until initialised
+
+  // Title of each enterprise settings tab
+  > legend {
+    margin: 0 0 1rem;
+    padding: 0;
+    text-align: left;
+    font-size: $h2-size;
+    color: $color-headers;
+  }
+}

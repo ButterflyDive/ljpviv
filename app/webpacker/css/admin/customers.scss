@@ -1,0 +1,20 @@
+.tag-with-rules {
+  color: black;
+}
+
+table#customers.index {
+  tr.customer {
+    .guest-label {
+      color: $medium-grey;
+      display: block;
+      font-size: 0.85em;
+      margin-top: 0.15em;
+    }
+  }
+}
+
+// ".container .row" (grid.scss) outranks a plain ".row.field" rule here, so
+// the ID is needed to remove spacing between the add-credit form's fields.
+#add-credit-container .row.field:not(.justify-end) {
+  margin-bottom: 0;
+}

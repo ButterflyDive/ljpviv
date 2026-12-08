@@ -1,0 +1,18 @@
+-# locals: (product:, variants_in_cart:, low_stock_display:, preview:)
+
+%div{ "data-controller": "shop-variant-modal" }
+  %button.select-variant.primary{ type:"button", "data-action": "shop-variant-modal#open" }
+    = t("components.shop_variant_modal.select")
+
+  %div{ "data-action": "keyup@document->shop-variant-modal#closeIfEscapeKey" }
+    .variant-modal-bg.fade{ "data-shop-variant-modal-target": "background", "data-action": "click->shop-variant-modal#close" }
+    .variant-modal{ "data-shop-variant-modal-target": "modal" }
+      .header
+        %button.tiny.right{ type: "button", "data-action": "click->shop-variant-modal#close" }
+          = t('js.admin.modals.close')
+        %h5= product_name
+        - # All variants share a producer, so name it once here instead of on every row
+        - if single_producer?
+          %span.producer= helpers.from_producer(producers.first)
+
+      = render ShopVariantListComponent.new(product:, variants_in_cart:, low_stock_display:, preview:)

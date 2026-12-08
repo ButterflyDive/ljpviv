@@ -1,0 +1,59 @@
+= admin_inject_enterprise(@enterprise)
+
+= form_for @enterprise, url: main_app.register_admin_enterprise_path(@enterprise),
+  html: { name: "change_type", id: "change_type", novalidate: true } do |f|
+
+  .row
+    .options.container
+      .radio-button-cards
+        - if @enterprise.is_primary_producer
+          = f.label :sells, value: "none", class: "radio-button-card" do
+            %span.header
+              = f.radio_button :sells, "none"
+              %span.title= t('.producer_profile')
+              %span.subtitle
+                = t('.connect_ofn')
+              - if t('.always_free').strip.present? # Avoids empty white background if set to blank e.g. in :fr locale
+                %span.tertiary
+                  = t('.always_free')
+            %span.description= t('.producer_description_text')
+          = f.label :sells, value: "own", class: "radio-button-card" do
+            %span.header
+              = f.radio_button :sells, "own"
+              %span.title= t('.producer_shop')
+              %span.subtitle= t('.sell_your_produce')
+            %span.description
+              = t('.producer_shop_description_text')
+              = t('.producer_shop_description_text2')
+          = f.label :sells, value: "any", class: "radio-button-card" do
+            %span.header
+              = f.radio_button :sells, "any"
+              %span.title= t('.producer_hub')
+              %span.subtitle= t('.producer_hub_text')
+            %span.description= t('.producer_hub_description_text')
+        - else
+          = f.label :sells, value: "none", class: "radio-button-card" do
+            %span.header
+              = f.radio_button :sells, "none"
+              %span.title= t('.profile')
+              %span.subtitle
+                = t('.get_listing')
+              - if t('.always_free').strip.present? # Avoids empty white background if set to blank e.g. in :fr locale
+                %span.tertiary
+                  = t('.always_free')
+            %span.description= t('.profile_description_text')
+          = f.label :sells, value: "any", class: "radio-button-card" do
+            %span.header
+              = f.radio_button :sells, "any"
+              %span.title= t('.hub_shop')
+              %span.subtitle= t('.hub_shop_text')
+            %span.description= t('.hub_shop_description_text')
+
+  .row
+    .sixteen.columns.alpha
+      - if @enterprise.errors.any?
+        .alert-box.error
+          = @enterprise.errors.to_a.to_sentence
+      %input.button.big{ type: 'submit', value: (@enterprise.sells == 'unspecified' ? t(:select_continue) : t('.change_now')) }
+      %br &nbsp;
+      %hr

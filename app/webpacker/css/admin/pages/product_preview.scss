@@ -1,0 +1,400 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+@use "sass:meta";
+
+@import "../../darkswarm/branding";
+@import "../../darkswarm/mixins";
+@import "../../darkswarm/shop_partials/property-selector-base";
+
+// The shop rounds its buttons in darkswarm/ui.scss, which the admin doesn't load
+$shop-button-radius: 0.5em;
+
+#product-preview {
+  // The frontend css is base on foundation-sites https://github.com/foundation/foundation-sites
+  // Below we copied the sections that are relevant to the product preview modal
+
+  // from foundation-sites/scss/foundations/components/_types.scss
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #222222;
+    font-family: "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+    margin-top: 0.2rem;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    line-height: 1.4;
+  }
+
+  h3 {
+    font-size: 1.6875rem;
+  }
+
+  em,
+  i {
+    font-style: italic;
+    line-height: inherit;
+  }
+
+  ul,
+  ol,
+  dl {
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.6;
+    list-style-position: outside;
+    margin-bottom: 1.25rem;
+  }
+
+  .text-right {
+    text-align: right !important;
+  }
+
+  // from foundation-sites/scss/foundations/components/_buttons.scss
+  button,
+  .button {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    border-radius: 0;
+    border-style: solid;
+    border-width: 0;
+    cursor: pointer;
+    font-family: "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
+    font-weight: normal;
+    line-height: normal;
+    margin: 0 0 1.25rem;
+    position: relative;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    padding: 1rem 2rem 1.0625rem 2rem;
+    font-size: 1rem;
+    background-color: #008cba;
+    border-color: #007095;
+    color: #ffffff;
+    transition: background-color 300ms ease-out;
+  }
+
+  // from foundation-sites/scss/foundations/components/_grid.scss
+  @media only screen and (min-width: 64.0625em) {
+    .column,
+    .columns {
+      position: relative;
+      padding-left: 0.9375rem;
+      padding-right: 0.9375rem;
+      float: left;
+    }
+  }
+
+  .column + .column:last-child,
+  .column + .columns:last-child,
+  .columns + .column:last-child,
+  .columns + .columns:last-child {
+    float: right;
+  }
+
+  .small-3 {
+    width: 25%;
+  }
+
+  .small-4 {
+    width: 33.33333%;
+  }
+
+  .small-8 {
+    width: 66.66667%;
+  }
+
+  .small-12 {
+    width: 100%;
+  }
+
+  @media only screen and (min-width: 40.0625em) {
+    .medium-3 {
+      width: 20%; // original value 25%
+    }
+  }
+
+  @media only screen and (min-width: 64.0625em) {
+    .large-3 {
+      width: 25%;
+    }
+  }
+
+  @media only screen and (min-width: 64.0625em) {
+    .large-6 {
+      width: 50%;
+    }
+  }
+
+  // from foundation-sites/scss/foundations/components/_global.scss
+  img {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  // Import frontend partials
+
+  // Product details
+  @import "../../darkswarm/shop_partials/typography";
+  @import "../../darkswarm/overrides";
+
+  .row {
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  @import "../../darkswarm/shop_partials/animations";
+  @import "../../darkswarm/shop_partials/shop-filters";
+  @import "../../darkswarm/shop-modals";
+  @import "../../darkswarm/shop_partials/images";
+
+  // Shop
+  @import "../../darkswarm/shop_partials/shop-product-thumb";
+  @import "../../darkswarm/shop_partials/shop-product-rows";
+  @import "../../darkswarm/shop_partials/shop-inputs";
+  @import "../../shared/question-mark-icon";
+
+  // Fix styling for shopfront tooltip
+  .filter-shopfront {
+    .tooltip-element {
+      @include property-selector($grey-650, $grey-300);
+
+      padding: 0.1em 0.625em;
+      cursor: text;
+    }
+  }
+
+  button.add-variant {
+    opacity: 0.5;
+  }
+
+  .variant-remaining-stock {
+    opacity: 0.5;
+  }
+
+  .question-mark-icon {
+    display: block;
+  }
+
+  .tooltip {
+    @include joyride-content;
+    width: $joyride-width;
+    text-transform: none;
+  }
+
+  .arrow {
+    background-color: $dynamic-blue;
+  }
+
+  .columns {
+    margin-left: 0;
+  }
+
+  // Carousel overrides: base styles come from the shared carousel component
+  // (imported in admin/all.scss). Only admin-preview-specific overrides live here.
+  .product-img {
+    .ofn-thumbnail-carousel {
+      // Center images within each slide
+      .swiper-slide {
+        display: flex;
+        justify-content: center;
+      }
+
+      // Slightly tighter image height than the default component value
+      .ofn-thumbnail-carousel__image {
+        max-height: $carousel-thumbnail-image-height;
+      }
+
+      // Foundation's button reset adds `margin: 0 0 1.25rem` to every <button>.
+      // Undo that and fix line-height inside the product preview context.
+      .ofn-thumbnail-carousel__button {
+        margin: 0;
+        padding: 0;
+        line-height: $carousel-button-line-height;
+      }
+
+      // Slightly wider offset than the component default (0.5rem) to account
+      // for the wider product preview image container.
+      .ofn-thumbnail-carousel__button--prev {
+        left: $carousel-button-offset-wide;
+      }
+
+      .ofn-thumbnail-carousel__button--next {
+        right: $carousel-button-offset-wide;
+      }
+
+      // Clip any image that overflows the fixed thumb dimensions
+      .ofn-thumbnail-carousel__thumb {
+        overflow: hidden;
+      }
+    }
+  }
+
+  // Grid view: the shop's product tile, centred, as wide as a column of the shop's grid.
+  // The tile and its variant modal bring their own styles, loaded here only.
+  .product-preview-grid {
+    // The tile's width, set by the shop's grid in darkswarm/product-grid.scss
+    --column-width: 250px;
+
+    display: flex;
+    justify-content: center;
+    padding: 2rem 0;
+    font-family: $body-font;
+    font-size: 1rem;
+    color: $darker-grey;
+
+    // The admin sets these to its smaller font size (admin/shared/typography.scss), and its
+    // own font on buttons: use the shop's instead.
+    div,
+    p,
+    span,
+    ul,
+    li,
+    button {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    @include meta.load-css("product_tile_component/product_tile_component");
+    @include meta.load-css("add_to_cart_component/add_to_cart_component");
+    @include meta.load-css("info_popover_component/info_popover_component");
+    @include meta.load-css("shop_variant_list_component/shop_variant_list_component");
+    @include meta.load-css("shop_variant_modal_component/shop_variant_modal_component");
+
+    // Add buttons look as they do in the shop, not faded like in the list preview below
+    button.add-variant {
+      opacity: 1;
+    }
+
+    // The select button is a primary button in the shop, from darkswarm/ui.scss
+    button.primary {
+      background: $orange-450;
+      border-radius: $shop-button-radius;
+
+      &:hover,
+      &:active,
+      &:focus {
+        background: $orange-400;
+        text-shadow: 0 1px 0 $orange-450;
+      }
+    }
+
+    // The price breakdown is a description list, which the admin styles everywhere in
+    // admin/shared/typography.scss: undo that so it reads as in the shop.
+    .price-breakdown {
+      dl {
+        width: auto;
+        overflow: visible;
+        color: inherit;
+      }
+
+      dt,
+      dd {
+        float: none;
+        width: auto;
+        padding: 0;
+        line-height: inherit;
+        text-align: inherit;
+        text-transform: none;
+      }
+    }
+
+    // The close button of the variant modal is a tiny one, as in the shop
+    // from foundation-sites/scss/foundations/components/_buttons.scss
+    .variant-modal .header button.tiny {
+      margin: 0;
+      padding: 0.625rem 1.25rem 0.6875rem;
+      border-radius: $shop-button-radius;
+    }
+  }
+
+  // The product details of shops with product pages show the product's page, styled like it.
+  .product-page-preview {
+    // The shop's text, which the product page inherits from the shop's body.
+    font-family: $body-font;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #222222; // Foundation's body font color
+
+    // The admin sets the font size of every block, which the shop's blocks inherit instead.
+    // Lists keep the size Foundation gives them, like above.
+    div,
+    dt,
+    dd,
+    li,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    pre,
+    form,
+    blockquote,
+    th,
+    td {
+      font-size: inherit;
+    }
+
+    // Like Foundation's paragraphs.
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    // Unlike the rows of the shop tab above.
+    .row .columns {
+      line-height: inherit;
+    }
+
+    // The admin gives buttons a height. The shop's info buttons are as high as their icon, and
+    // so is their line in the shop, which renders in quirks mode.
+    .info-popover-button {
+      height: auto;
+      vertical-align: top;
+    }
+
+    // The buttons can't add to a cart here, but look like the product page's.
+    button.add-variant[aria-disabled="true"] {
+      background-color: $orange-500;
+      opacity: 1;
+      cursor: default;
+    }
+
+    // Their variables would clash with the admin ones if imported globally.
+    @include meta.load-css("shop_variant_list_component/shop_variant_list_component");
+    @include meta.load-css("info_popover_component/info_popover_component");
+    @include meta.load-css("add_to_cart_component/add_to_cart_component");
+
+    // Layout variables of the shop that the admin doesn't have. The modal has no footer
+    // to keep clear of.
+    $footer-clearance: 0;
+    $radius-medium: 0.5em;
+    @import "../../darkswarm/product_page";
+
+    // Again inside the tab, so that the carousel's own styles win over the preview's above.
+    @import "thumbnail_carousel_component/thumbnail_carousel_component";
+
+    // The shop's icon font rule sets the line height of every class starting with "ofn-".
+    .ofn-thumbnail-carousel__caption {
+      line-height: 1;
+    }
+  }
+}

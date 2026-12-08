@@ -1,0 +1,22 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+.admin-product-form-fields {
+  input,
+  select,
+  textarea,
+  .select2-container {
+    width: 100%;
+  }
+
+  .image-field {
+    margin-left: 5em;
+  }
+}
+
+.outstanding-balance {
+  margin-bottom: 15px;
+  text-transform: uppercase;
+
+  strong {
+    color: $color-2;
+  }
+}

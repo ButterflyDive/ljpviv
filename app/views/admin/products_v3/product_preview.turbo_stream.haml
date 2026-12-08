@@ -1,0 +1,30 @@
+= turbo_stream.update "product-preview-modal-container" do
+  = render ModalComponent.new(id: "product-preview-modal", instant: true, modal_class: "big") do
+    #product-preview{ "data-controller": "tabs" }
+      %h1
+        = t("admin.products_page.product_preview.product_preview")
+      %dl.admin-tabs
+        %dd
+          %a{ data: { "tabs-target": "tab", "action": "tabs#select" } }
+            = t("admin.products_page.product_preview.shop_tab")
+        %dd
+          %a{ data: { "tabs-target": "tab", "action": "tabs#select" } }
+            = t("admin.products_page.product_preview.product_details_tab")
+      .tabs-content
+        .content.active
+          %div{ data: { "tabs-target": "content" } }
+            - if @grid_view
+              .product-preview-grid
+                = render ProductTileComponent.new(product: @product_view, shop: nil, variants_in_cart: ViewData::CartItem.index([]), low_stock_display: false, preview: true)
+            - else
+              = render partial: "admin/products_v3/product_preview_list", locals: { product: @product }
+
+          -# Shops with product pages show the product's page instead of the product modal.
+          - if @product_pages
+            -# The admin doesn't load the shop's fonts.
+            = render "shared/shop_fonts"
+            .product-page-preview{ data: { "tabs-target": "content" } }
+              = render partial: "products/product_details", locals: { product: @product, product_view: @product_view, preview: true }
+          - else
+            %div{ data: { "tabs-target": "content" } }
+              = render partial: "shared/product/product_details", locals: { product: @product }

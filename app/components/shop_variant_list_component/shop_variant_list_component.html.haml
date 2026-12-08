@@ -1,0 +1,39 @@
+%ul.variant-list
+  - variants.each do |variant|
+    %li
+      .row
+        .small-8.columns
+          - if variant.display_name.present?
+            .variant-columns.variant-name= variant.name_to_display
+          .variant-columns.variant-unit= unit_to_display(variant)
+          - unless single_producer?
+            .variant-producer= producer_name(variant)
+          .prices
+            .price
+              = variant.display_price_with_fees
+              = render InfoPopoverComponent.new(id: "price-breakdown-#{variant.id}", label: label(:price_breakdown, variant), css_class: "price-breakdown") do
+                %h6= t("js.shopfront.price_breakdown")
+                %dl
+                  %div
+                    %dt= t(:item_cost)
+                    %dd= display_money(variant.price)
+                  - variant.fees.each do |fee|
+                    %div
+                      %dt= fee.name
+                      %dd= display_money(fee.amount)
+                  .total
+                    %dt
+                    %dd= "= #{variant.display_price_with_fees}"
+            .unit-price
+              = helpers.unit_price_with_unit(variant)
+              = render InfoPopoverComponent.new(id: "unit-price-info-#{variant.id}", label: label(:unit_price_info, variant), placement: "top") do
+                = t("js.shopfront.unit_price_tooltip")
+        .small-4.columns
+          - if preview
+            -# Looks like the add to cart widget, but can't add to a cart.
+            .add-to-cart-component.right
+              .variant-quantity-column
+                .variant-quantity-inputs
+                  %button.add-variant{ type: "button", "aria-disabled": "true", "aria-label": t("components.add_to_cart.add", name: helpers.variant_label_name(variant)) }= t("js.shopfront.variant.add_to_cart")
+          - else
+            = render AddToCartComponent.new(variant:, cart_item: variants_in_cart[variant.id], low_stock_display:, css_class: "right", cart_params:)

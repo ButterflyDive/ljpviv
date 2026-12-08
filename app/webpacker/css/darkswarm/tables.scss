@@ -1,0 +1,13 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+$table-cell-padding: 12px;
+
+table {
+  thead tr, tbody tr {
+    th, td {
+      box-sizing: border-box;
+      padding-left: $table-cell-padding;
+      padding-right: $table-cell-padding;
+      overflow: hidden;
+    }
+  }
+}

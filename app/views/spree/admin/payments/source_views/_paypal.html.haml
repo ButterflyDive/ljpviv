@@ -1,0 +1,17 @@
+%fieldset
+  %legend{align: "center"}= t("spree.paypal.transaction")
+  .row
+    .alpha.six.columns
+      %dl
+        %dt
+          = t("spree.paypal.payer_id")
+          \:
+        %dd= payment.source.payer_id
+        %dt
+          = t("spree.paypal.token")
+          \:
+        %dd= payment.source.token
+        %dt
+          = t("spree.paypal.transaction_id")
+          \:
+        %dd= payment.source.transaction_id
