@@ -814,13 +814,14 @@ GEM
       activesupport (>= 6.1)
       sprockets (>= 3.0.0)
     ssrf_filter (1.6.0)
-    state_machines (0.201.0)
-    state_machines-activemodel (0.200.0)
-      activemodel (>= 7.2)
-      state_machines (>= 0.200.0)
-    state_machines-activerecord (0.200.0)
-      activerecord (>= 7.2)
-      state_machines-activemodel (>= 0.200.0)
+    state_machines (0.306.0)
+    state_machines-activemodel (0.300.0)
+      activemodel (>= 8.1)
+      state_machines (>= 0.300.0)
+    state_machines-activerecord (0.305.0)
+      activerecord (>= 8.1)
+      state_machines (>= 0.306.0)
+      state_machines-activemodel (>= 0.300.0)
     stimulus_reflex (3.5.5)
       actioncable (>= 5.2)
       actionpack (>= 5.2)
@@ -1346,9 +1347,9 @@ CHECKSUMS
   sprockets (3.7.5) sha256=72c20f256548f8a37fe7db41d96be86c3262fddaf4ebe9d69ec8317394fed383
   sprockets-rails (3.5.2) sha256=a9e88e6ce9f8c912d349aa5401509165ec42326baf9e942a85de4b76dbc4119e
   ssrf_filter (1.6.0) sha256=78d15bc26d0385c931f46f12a9c1cbb90e6556bd96b95f25e5a5f786c8dcf999
-  state_machines (0.201.0) sha256=807bafdd5d7dbfb3e23d77897edfe38e505b6e0738a2b7259dab566f46b9d319
-  state_machines-activemodel (0.200.0) sha256=c0216f5730b00ee240a6370d59138e8d5d966752089a749ae015410185ec953e
-  state_machines-activerecord (0.200.0) sha256=a53a1c09b478f05be9385af59e09a7a84a818c6a66651e432bfa4650d5917d85
+  state_machines (0.306.0) sha256=3ac4b3930d7adf0e9c9e743b60ca51d5bd323ceb46cedf764abde9e85db144f6
+  state_machines-activemodel (0.300.0) sha256=b062ea240ae6cb95f873d355d8dfb8c72d61fb7bbafe9df086298551bcb9d9a4
+  state_machines-activerecord (0.305.0) sha256=d5cce00e63e7b1d3e372f4463d75b96f378776c53e210d754da3309c6a14fdb2
   stimulus_reflex (3.5.5) sha256=cf08eddccc75c4b8f61446da73972b8bd9304f173f4881f500202d5c3f70e3c9
   stimulus_reflex_testing (0.3.1)
   stringex (2.8.6) sha256=c7b382d2b2a47a1e1646f256df201c48d487d6296fbb289d76802f67f5e929c4
